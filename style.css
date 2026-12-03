@@ -1,39 +1,25 @@
 
-/* =========================================================
-   PORTFOLIO HIPPO LYTE TREHOREL — MINIMALISTE PREMIUM
-   BTS SIO — OPTION SISR
-   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-/* ===================== 1. VARIABLES ===================== */
+/* =====================================
+   1. VARIABLES ET BASE
+===================================== */
 
 :root {
-  --background: #F7F6F2;
-  --surface: #FFFFFF;
-  --surface-alt: #F0EFEA;
+  --bg: #F5F4F0;
+  --white: #FFFFFF;
+  --dark: #202522;
+  --text: #292D29;
+  --grey: #777D77;
+  --light-grey: #A5AAA3;
+  --border: #E5E5DF;
+  --accent: #A77D53;
+  --accent-light: #F0E8DE;
 
-  --black: #191919;
-  --dark: #252525;
-  --grey: #777772;
-  --light-grey: #A2A19B;
-
-  --border: #E8E6DF;
-  --accent: #B18A62;
-  --accent-light: #EDE3D7;
-
-  --sidebar-width: 250px;
-
-  --font-main: "Manrope", "Segoe UI", sans-serif;
-  --font-secondary: "DM Mono", monospace;
-
-  --radius-small: 8px;
-  --radius-medium: 16px;
-  --radius-large: 24px;
-
-  --shadow: 0 12px 40px rgba(25, 25, 25, 0.045);
-  --transition: 0.3s ease;
+  --radius: 14px;
+  --font: 'Manrope', sans-serif;
+  --transition: .3s ease;
 }
-
-/* ===================== 2. RESET ===================== */
 
 * {
   margin: 0;
@@ -43,16 +29,15 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 40px;
+  scroll-padding-top: 110px;
 }
 
 body {
-  background: var(--background);
-  color: var(--black);
-  font-family: var(--font-main);
-  font-size: 15px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
   line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -64,69 +49,75 @@ button {
   font: inherit;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
 ::selection {
-  background: var(--black);
+  background: var(--dark);
   color: white;
 }
 
-/* ===================== 3. STRUCTURE GÉNÉRALE ===================== */
+/* =====================================
+   2. STRUCTURE
+===================================== */
 
 .app-layout {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .main-content {
-  margin-left: var(--sidebar-width);
-  min-height: 100vh;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
   padding: 0 7%;
-  max-width: 1800px;
+  flex: 1;
 }
 
-/* ===================== 4. NAVIGATION LATÉRALE ===================== */
+/* =====================================
+   3. MENU HORIZONTAL EN HAUT
+===================================== */
 
 .sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: var(--sidebar-width);
-  height: 100vh;
-  padding: 38px 27px 28px;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  width: 100%;
+  height: 82px;
+  padding: 0 7%;
+
   display: flex;
-  flex-direction: column;
-  z-index: 100;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
 }
+
+/* Logo */
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 13px;
-  margin-bottom: 65px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-logo {
   width: 43px;
   height: 43px;
+
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: var(--black);
+  justify-content: center;
+
+  background: var(--dark);
   color: white;
+  border-radius: 10px;
+
   font-size: 17px;
   font-weight: 800;
-  letter-spacing: -2px;
-  border-radius: 12px;
 }
 
 .brand > span:last-child {
@@ -138,7 +129,7 @@ a:focus-visible {
 .brand-name {
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: -0.3px;
+  color: var(--dark);
 }
 
 .brand-subtitle {
@@ -147,68 +138,65 @@ a:focus-visible {
   font-size: 10px;
 }
 
+/* Texte espace personnel masqué */
+
 .nav-caption {
-  margin-bottom: 16px;
-  color: var(--light-grey);
-  font-family: var(--font-secondary);
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  display: none;
 }
+
+/* Liens du menu */
 
 .sidebar-nav {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
 }
 
 .sidebar-nav a {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 12px 14px;
+  gap: 7px;
+
+  padding: 10px 13px;
+
   color: var(--grey);
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+
+  border-radius: 7px;
   transition: var(--transition);
 }
 
 .sidebar-nav a:hover {
-  background: var(--background);
-  color: var(--black);
-  transform: translateX(3px);
+  background: var(--bg);
+  color: var(--dark);
 }
 
 .sidebar-nav a.active {
-  background: var(--black);
+  background: var(--dark);
   color: white;
 }
 
 .nav-icon {
-  width: 19px;
-  display: inline-flex;
-  justify-content: center;
-  font-size: 17px;
+  font-size: 14px;
 }
+
+/* Bas de menu inutile en haut */
 
 .sidebar-bottom {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-  color: var(--light-grey);
-  font-size: 10px;
-  line-height: 1.8;
+  display: none;
 }
 
-/* ===================== 5. BARRE SUPÉRIEURE ===================== */
+/* =====================================
+   4. BARRE SUPÉRIEURE
+===================================== */
 
 .topbar {
-  min-height: 76px;
+  min-height: 65px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid var(--border);
 }
 
@@ -218,24 +206,21 @@ a:focus-visible {
 }
 
 .breadcrumb strong {
-  color: var(--black);
-  font-weight: 700;
+  color: var(--dark);
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 12px;
 }
 
 .status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   padding: 7px 12px;
-  background: var(--surface);
+  background: white;
   border: 1px solid var(--border);
   border-radius: 30px;
+
   color: var(--grey);
   font-size: 10px;
   font-weight: 600;
@@ -243,108 +228,129 @@ a:focus-visible {
 
 .status-pill::before {
   content: "";
-  width: 6px;
-  height: 6px;
-  background: #779A75;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+
+  background: #75A37A;
   border-radius: 50%;
 }
 
 .mobile-menu-button {
   display: none;
-  border: none;
-  background: transparent;
-  color: var(--black);
-  font-size: 25px;
-  cursor: pointer;
 }
 
-/* ===================== 6. TITRES DE PAGES ===================== */
+/* =====================================
+   5. TITRES
+===================================== */
 
 .page-heading {
-  padding: 75px 0 48px;
-  max-width: 760px;
+  max-width: 850px;
+  padding: 75px 0 50px;
 }
 
 .page-eyebrow {
-  margin-bottom: 17px;
+  margin-bottom: 15px;
+
   color: var(--accent);
-  font-family: var(--font-secondary);
   font-size: 10px;
+  font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .page-heading h1 {
-  margin-bottom: 16px;
+  margin-bottom: 17px;
+
+  color: var(--dark);
   font-size: clamp(36px, 5vw, 58px);
   font-weight: 800;
-  letter-spacing: -3px;
-  line-height: 1.12;
+  line-height: 1.15;
+  letter-spacing: -2.5px;
 }
 
 .page-heading p {
-  max-width: 620px;
+  max-width: 650px;
   color: var(--grey);
-  font-size: 14px;
-  line-height: 1.9;
+  font-size: 13px;
+  line-height: 2;
 }
 
-/* ===================== 7. SECTIONS ===================== */
+/* =====================================
+   6. SECTIONS
+===================================== */
 
 .content-section {
   margin-bottom: 55px;
 }
 
 .section-title {
-  margin-bottom: 24px;
+  margin-bottom: 25px;
+  color: var(--dark);
   font-size: 21px;
   font-weight: 800;
-  letter-spacing: -0.8px;
+  letter-spacing: -.7px;
 }
 
 .section-title::after {
   content: "";
   display: block;
-  width: 32px;
-  height: 2px;
+
+  width: 35px;
+  height: 3px;
   margin-top: 12px;
+
   background: var(--accent);
+  border-radius: 5px;
 }
 
-/* ===================== 8. ACCUEIL ===================== */
+/* =====================================
+   7. ACCUEIL
+===================================== */
 
 .welcome-card {
   position: relative;
   min-height: 390px;
-  margin-bottom: 35px;
-  padding: 65px;
-  overflow: hidden;
+
+  margin: 35px 0;
+  padding: 60px;
+
   display: flex;
   align-items: center;
-  background: var(--black);
+
+  overflow: hidden;
+
+  background: var(--dark);
   color: white;
-  border-radius: var(--radius-large);
+  border-radius: 18px;
 }
 
 .welcome-card::before {
   content: "";
   position: absolute;
-  width: 430px;
-  height: 430px;
+
+  width: 390px;
+  height: 390px;
+
   right: -100px;
-  top: -160px;
-  border: 1px solid rgba(255,255,255,0.12);
+  top: -150px;
+
+  border: 1px solid rgba(255,255,255,.13);
   border-radius: 50%;
 }
 
 .welcome-card::after {
   content: "";
   position: absolute;
-  width: 300px;
-  height: 300px;
-  right: -35px;
-  top: -95px;
-  border: 1px solid rgba(255,255,255,0.12);
+
+  width: 270px;
+  height: 270px;
+
+  right: -40px;
+  top: -90px;
+
+  border: 1px solid rgba(255,255,255,.13);
   border-radius: 50%;
 }
 
@@ -357,33 +363,29 @@ a:focus-visible {
 .welcome-label {
   display: inline-block;
   margin-bottom: 22px;
+
   color: #C6A786;
-  font-family: var(--font-secondary);
   font-size: 10px;
+  font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 .welcome-content h1 {
   margin-bottom: 20px;
-  font-size: clamp(37px, 5vw, 58px);
+
+  color: white;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
   font-weight: 800;
-  line-height: 1.12;
   letter-spacing: -3px;
 }
 
 .welcome-content p {
   max-width: 550px;
-  color: #B9B9B4;
+  color: #C1C4BF;
   font-size: 13px;
   line-height: 2;
-}
-
-.welcome-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
 }
 
 .welcome-visual {
@@ -391,39 +393,55 @@ a:focus-visible {
   right: 9%;
   top: 50%;
   transform: translateY(-50%);
+
   width: 180px;
   height: 180px;
+
   display: flex;
-  justify-content: center;
   align-items: center;
-  border: 1px solid rgba(255,255,255,0.18);
+  justify-content: center;
+
+  border: 1px solid rgba(255,255,255,.2);
   border-radius: 50%;
-  color: rgba(255,255,255,0.12);
-  font-size: 100px;
+
+  color: rgba(255,255,255,.15);
+  font-size: 90px;
   font-weight: 800;
-  letter-spacing: -12px;
 }
 
-/* ===================== 9. BOUTONS ===================== */
+/* =====================================
+   8. BOUTONS
+===================================== */
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
 
 .btn {
-  min-height: 46px;
-  padding: 12px 21px;
+  min-height: 45px;
+  padding: 11px 20px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
+
   border: 1px solid transparent;
   border-radius: 6px;
+
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
+
   transition: var(--transition);
   cursor: pointer;
 }
 
 .btn-primary {
   background: white;
-  color: var(--black);
+  color: var(--dark);
 }
 
 .btn-primary:hover {
@@ -437,66 +455,71 @@ a:focus-visible {
 }
 
 .btn-light:hover {
-  background: #99734F;
+  background: #89633F;
   transform: translateY(-3px);
 }
 
 .btn-outline {
-  border-color: var(--border);
-  color: var(--black);
   background: transparent;
+  border-color: var(--border);
+  color: var(--dark);
 }
 
 .btn-outline:hover {
-  background: var(--black);
-  border-color: var(--black);
+  background: var(--dark);
   color: white;
 }
 
-/* ===================== 10. STATISTIQUES ===================== */
+/* =====================================
+   9. STATISTIQUES
+===================================== */
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 65px;
+  gap: 17px;
+  margin-bottom: 60px;
 }
 
 .stat-card {
   min-height: 155px;
   padding: 25px;
-  background: var(--surface);
+
+  background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius);
+
   transition: var(--transition);
 }
 
 .stat-card:hover {
   transform: translateY(-5px);
-  box-shadow: var(--shadow);
+  box-shadow: 0 12px 30px rgba(0,0,0,.05);
 }
 
 .stat-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  justify-content: space-between;
+  margin-bottom: 22px;
 }
 
 .stat-icon {
-  width: 35px;
-  height: 35px;
+  width: 36px;
+  height: 36px;
+
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: var(--surface-alt);
-  border-radius: 9px;
-  font-size: 15px;
+  justify-content: center;
+
+  background: var(--accent-light);
+  border-radius: 8px;
 }
 
 .stat-card strong {
   display: block;
   margin-bottom: 5px;
+  color: var(--dark);
   font-size: 16px;
   font-weight: 800;
 }
@@ -506,47 +529,52 @@ a:focus-visible {
   font-size: 11px;
 }
 
-/* ===================== 11. CARTES ===================== */
+/* =====================================
+   10. CARTES
+===================================== */
 
 .card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
+  gap: 18px;
 }
 
 .content-card {
-  position: relative;
   min-height: 190px;
-  padding: 28px;
-  background: var(--surface);
+  padding: 27px;
+
+  background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius);
+
   transition: var(--transition);
 }
 
 .content-card:hover {
   transform: translateY(-5px);
-  border-color: #C9B49B;
-  box-shadow: var(--shadow);
+  border-color: #C6AA8D;
+  box-shadow: 0 12px 30px rgba(0,0,0,.05);
 }
 
 .card-icon {
   width: 42px;
   height: 42px;
-  margin-bottom: 23px;
+
+  margin-bottom: 20px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-alt);
-  border-radius: 10px;
-  font-size: 18px;
+
+  background: var(--accent-light);
+  border-radius: 9px;
 }
 
 .content-card h3 {
   margin-bottom: 9px;
+  color: var(--dark);
   font-size: 16px;
   font-weight: 800;
-  letter-spacing: -0.4px;
 }
 
 .content-card p {
@@ -557,10 +585,12 @@ a:focus-visible {
 
 .card-link {
   display: inline-block;
-  margin-top: 18px;
+  margin-top: 17px;
+
   color: var(--accent);
   font-size: 11px;
   font-weight: 800;
+
   transition: var(--transition);
 }
 
@@ -568,45 +598,51 @@ a:focus-visible {
   transform: translateX(5px);
 }
 
-/* ===================== 12. PARCOURS ===================== */
+/* =====================================
+   11. PARCOURS
+===================================== */
 
 .timeline {
-  position: relative;
   margin-left: 9px;
-  padding-left: 35px;
-  border-left: 1px solid var(--border);
+  padding-left: 30px;
+  border-left: 2px solid var(--border);
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 35px;
-  padding: 28px;
-  background: var(--surface);
+  margin-bottom: 25px;
+  padding: 26px;
+
+  background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius);
+
   transition: var(--transition);
 }
 
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -43px;
-  top: 33px;
-  width: 14px;
-  height: 14px;
+
+  width: 12px;
+  height: 12px;
+
+  left: -38px;
+  top: 32px;
+
   background: var(--accent);
-  border: 4px solid var(--background);
+  border: 4px solid var(--bg);
   border-radius: 50%;
 }
 
 .timeline-item:hover {
   transform: translateX(5px);
-  box-shadow: var(--shadow);
 }
 
 .timeline-item h3 {
   margin-bottom: 9px;
-  font-size: 17px;
+  color: var(--dark);
+  font-size: 16px;
   font-weight: 800;
 }
 
@@ -620,32 +656,36 @@ a:focus-visible {
   margin-bottom: 12px;
   color: var(--accent);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
-/* ===================== 13. TAGS ===================== */
+/* =====================================
+   12. TAGS
+===================================== */
 
 .tag-list {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .tag {
   padding: 6px 11px;
-  background: var(--surface-alt);
+  background: var(--accent-light);
+  color: #806344;
   border-radius: 5px;
-  color: var(--grey);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* ===================== 14. CERTIFICATIONS ===================== */
+/* =====================================
+   13. CERTIFICATIONS
+===================================== */
 
 .certification-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }
 
@@ -653,21 +693,23 @@ a:focus-visible {
   padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  background: var(--surface);
+  gap: 7px;
+
+  background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius);
+
   transition: var(--transition);
 }
 
 .certification-card:hover {
-  transform: translateY(-4px);
   border-color: var(--accent);
+  transform: translateY(-4px);
 }
 
 .certification-card strong {
+  color: var(--dark);
   font-size: 14px;
-  font-weight: 800;
 }
 
 .certification-card span {
@@ -675,66 +717,77 @@ a:focus-visible {
   font-size: 11px;
 }
 
-/* ===================== 15. BANDEAU INFORMATION ===================== */
+/* =====================================
+   14. BANDEAU INFORMATION
+===================================== */
 
 .info-banner {
   padding: 22px;
   display: flex;
-  align-items: flex-start;
-  gap: 15px;
+  gap: 14px;
+
   background: var(--accent-light);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius);
 }
 
 .info-banner-icon {
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .info-banner p {
-  color: #71604E;
+  color: #75634F;
   font-size: 11px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-/* ===================== 16. COMPÉTENCES ===================== */
+/* =====================================
+   15. COMPÉTENCES
+===================================== */
 
 .tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border);
 }
 
 .tab-button {
-  padding: 11px 17px;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  padding: 10px 16px;
+
+  background: white;
   color: var(--grey);
+
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
   font-size: 11px;
   font-weight: 700;
+
   cursor: pointer;
   transition: var(--transition);
 }
 
 .tab-button:hover {
-  color: var(--black);
-  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--dark);
 }
 
 .tab-button.active {
-  background: var(--black);
+  background: var(--dark);
+  border-color: var(--dark);
   color: white;
 }
 
 .tab-panel {
-  padding: 30px;
-  background: var(--surface);
+  padding: 28px;
+
+  background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
-  animation: panelAppear 0.35s ease;
+  border-radius: var(--radius);
+
+  animation: appear .3s ease;
 }
 
 .tab-panel[hidden] {
@@ -749,12 +802,15 @@ a:focus-visible {
 
 .skill-item {
   min-height: 75px;
-  padding: 17px;
+  padding: 16px;
+
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: var(--background);
-  border-radius: 9px;
+
+  background: var(--bg);
+  border-radius: 8px;
+
   transition: var(--transition);
 }
 
@@ -764,12 +820,15 @@ a:focus-visible {
 
 .skill-check {
   flex-shrink: 0;
+
   width: 22px;
   height: 22px;
+
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: var(--black);
+  justify-content: center;
+
+  background: var(--dark);
   color: white;
   border-radius: 50%;
   font-size: 11px;
@@ -786,7 +845,9 @@ a:focus-visible {
   font-size: 10px;
 }
 
-/* ===================== 17. TRAVAUX PRATIQUES ===================== */
+/* =====================================
+   16. TRAVAUX PRATIQUES
+===================================== */
 
 .tp-list {
   display: flex;
@@ -796,19 +857,19 @@ a:focus-visible {
 
 .tp-card {
   overflow: hidden;
-  background: var(--surface);
+  background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius);
   transition: var(--transition);
 }
 
 .tp-card:hover {
-  border-color: #C9B49B;
+  border-color: var(--accent);
 }
 
 .tp-card summary {
   position: relative;
-  padding: 24px 60px 24px 25px;
+  padding: 23px 60px 23px 25px;
   cursor: pointer;
   list-style: none;
 }
@@ -823,27 +884,30 @@ a:focus-visible {
   right: 25px;
   top: 50%;
   transform: translateY(-50%);
+
   width: 28px;
   height: 28px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-alt);
+
+  background: var(--bg);
   border-radius: 50%;
-  font-size: 18px;
-  transition: var(--transition);
+  font-size: 17px;
 }
 
 .tp-card[open] summary::after {
   content: "−";
-  background: var(--black);
+  background: var(--dark);
   color: white;
 }
 
 .tp-card summary strong {
   display: block;
   margin-bottom: 6px;
-  font-size: 15px;
+  color: var(--dark);
+  font-size: 14px;
 }
 
 .tp-card summary span {
@@ -852,13 +916,13 @@ a:focus-visible {
 }
 
 .tp-content {
-  padding: 0 25px 27px;
+  padding: 0 25px 25px;
   border-top: 1px solid var(--border);
-  animation: panelAppear 0.3s ease;
+  animation: appear .3s ease;
 }
 
 .tp-content h3 {
-  margin: 22px 0 9px;
+  margin: 20px 0 9px;
   font-size: 13px;
 }
 
@@ -868,18 +932,16 @@ a:focus-visible {
   line-height: 1.9;
 }
 
-.tp-content .tag-list {
-  margin-bottom: 15px;
-}
-
-/* ===================== 18. OBJECTIFS ===================== */
+/* =====================================
+   17. OBJECTIFS
+===================================== */
 
 .objective-number {
   display: block;
   margin-bottom: 12px;
   color: var(--accent);
-  font-family: var(--font-secondary);
   font-size: 12px;
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
@@ -887,63 +949,56 @@ a:focus-visible {
   display: inline-block;
   margin-bottom: 14px;
   padding: 5px 10px;
+
   background: var(--accent-light);
   color: #806344;
   border-radius: 4px;
+
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
-/* Projet personnel et professionnel */
-
-.objective-number + .objective-period {
-  margin-top: 0;
-}
-
-.content-section:has(.objective-period) .content-card {
-  min-height: 210px;
-}
-
-/* ===================== 19. CONTACT ===================== */
+/* =====================================
+   18. CONTACT
+===================================== */
 
 .contact-panel {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.1fr .9fr;
   overflow: hidden;
-  background: var(--surface);
+
+  background: white;
   border: 1px solid var(--border);
-  border-radius: var(--radius-large);
+  border-radius: 16px;
 }
 
 .contact-main {
-  padding: 48px;
-  background: var(--black);
+  padding: 45px;
+  background: var(--dark);
   color: white;
 }
 
 .contact-main .welcome-label {
-  margin-bottom: 25px;
+  color: #C6A786;
 }
 
 .contact-main h2 {
-  max-width: 450px;
-  margin-bottom: 17px;
-  font-size: 34px;
+  margin-bottom: 18px;
+  font-size: 32px;
   font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -1.5px;
+  letter-spacing: -1px;
 }
 
 .contact-main p {
-  max-width: 420px;
-  margin-bottom: 30px;
-  color: #B9B9B4;
+  margin-bottom: 28px;
+  color: #C1C4BF;
   font-size: 12px;
   line-height: 2;
 }
 
 .contact-methods {
-  padding: 35px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -951,12 +1006,15 @@ a:focus-visible {
 }
 
 .contact-method {
-  padding: 19px;
+  padding: 18px;
+
   display: flex;
   align-items: center;
-  gap: 14px;
-  background: var(--background);
-  border-radius: 10px;
+  gap: 13px;
+
+  background: var(--bg);
+  border-radius: 9px;
+
   transition: var(--transition);
 }
 
@@ -966,15 +1024,16 @@ a:focus-visible {
 }
 
 .contact-method-icon {
-  flex-shrink: 0;
   width: 38px;
   height: 38px;
+  flex-shrink: 0;
+
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+
   background: white;
-  border-radius: 9px;
-  font-size: 16px;
+  border-radius: 8px;
 }
 
 .contact-method > span:last-child {
@@ -984,33 +1043,38 @@ a:focus-visible {
 }
 
 .contact-method strong {
-  margin-bottom: 4px;
   font-size: 11px;
 }
 
 .contact-method span span {
-  overflow-wrap: anywhere;
   color: var(--grey);
   font-size: 10px;
+  overflow-wrap: anywhere;
 }
 
-/* ===================== 20. PIED DE PAGE ===================== */
+/* =====================================
+   19. PIED DE PAGE
+===================================== */
 
 .footer {
   margin-top: 65px;
   padding: 25px 0;
+
   border-top: 1px solid var(--border);
-  color: var(--light-grey);
+
+  color: var(--grey);
   font-size: 10px;
   text-align: center;
 }
 
-/* ===================== 21. ANIMATIONS ===================== */
+/* =====================================
+   20. ANIMATIONS
+===================================== */
 
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity .65s ease, transform .65s ease;
 }
 
 .reveal.is-visible {
@@ -1018,10 +1082,10 @@ a:focus-visible {
   transform: translateY(0);
 }
 
-@keyframes panelAppear {
+@keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(7px);
+    transform: translateY(8px);
   }
 
   to {
@@ -1030,16 +1094,31 @@ a:focus-visible {
   }
 }
 
-/* ===================== 22. RESPONSIVE TABLETTES ===================== */
+/* =====================================
+   21. TABLETTES
+===================================== */
 
-@media (max-width: 1100px) {
+@media (max-width: 1050px) {
 
-  :root {
-    --sidebar-width: 220px;
+  .sidebar {
+    padding: 0 3%;
   }
 
   .main-content {
     padding: 0 5%;
+  }
+
+  .sidebar-nav a {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .brand-name {
+    font-size: 11px;
+  }
+
+  .brand-subtitle {
+    font-size: 9px;
   }
 
   .welcome-card {
@@ -1047,68 +1126,93 @@ a:focus-visible {
   }
 
   .welcome-visual {
-    right: 5%;
+    right: 4%;
     width: 130px;
     height: 130px;
-    font-size: 75px;
-  }
-
-  .contact-main {
-    padding: 35px;
-  }
-
-  .contact-methods {
-    padding: 25px;
+    font-size: 70px;
   }
 }
 
-/* ===================== 23. RESPONSIVE MOBILE ===================== */
+/* =====================================
+   22. MOBILES
+===================================== */
 
 @media (max-width: 760px) {
 
-  :root {
-    --sidebar-width: 0px;
-  }
-
   .sidebar {
-    width: 280px;
-    max-width: 85vw;
-    transform: translateX(-100%);
-    transition: transform 0.35s ease;
-    box-shadow: none;
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 72px;
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
   }
 
-  .sidebar.open {
-    transform: translateX(0);
-    box-shadow: 15px 0 50px rgba(0,0,0,0.12);
+  .brand {
+    margin: 0;
   }
 
-  .main-content {
-    margin-left: 0;
-    padding: 0 22px;
-  }
-
-  .topbar {
-    min-height: 65px;
-    justify-content: flex-start;
-    gap: 16px;
+  .brand-logo {
+    width: 39px;
+    height: 39px;
   }
 
   .mobile-menu-button {
     display: block;
+    padding: 5px 10px;
+
+    color: var(--dark);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    font-size: 23px;
+    cursor: pointer;
+  }
+
+  .sidebar-nav {
+    display: none;
+    width: 100%;
+    padding: 12px 0 5px;
+    flex-direction: column;
+    align-items: stretch;
+    border-top: 1px solid var(--border);
+    margin-top: 12px;
+  }
+
+  .sidebar.open .sidebar-nav {
+    display: flex;
+  }
+
+  .sidebar-nav a {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .sidebar-nav a.active::before {
+    display: none;
+  }
+
+  .main-content {
+    margin: 0;
+    padding: 0 20px;
+  }
+
+  .topbar {
+    min-height: 55px;
   }
 
   .breadcrumb {
-    flex: 1;
+    font-size: 10px;
   }
 
   .status-pill {
-    padding: 6px 9px;
     font-size: 9px;
   }
 
   .page-heading {
-    padding: 55px 0 35px;
+    padding: 50px 0 35px;
   }
 
   .page-heading h1 {
@@ -1118,12 +1222,8 @@ a:focus-visible {
 
   .welcome-card {
     min-height: 390px;
-    padding: 35px 27px;
+    padding: 32px 25px;
     align-items: flex-start;
-  }
-
-  .welcome-content {
-    padding-top: 15px;
   }
 
   .welcome-content h1 {
@@ -1131,18 +1231,12 @@ a:focus-visible {
     letter-spacing: -2px;
   }
 
-  .welcome-content p {
-    font-size: 12px;
-  }
-
   .welcome-visual {
-    right: -15px;
     top: auto;
     bottom: -40px;
-    width: 150px;
-    height: 150px;
+    right: -20px;
     transform: none;
-    opacity: 0.5;
+    opacity: .5;
   }
 
   .welcome-actions {
@@ -1154,16 +1248,11 @@ a:focus-visible {
 
   .stats-grid {
     grid-template-columns: 1fr;
-    gap: 11px;
+    gap: 12px;
   }
 
   .stat-card {
     min-height: auto;
-    padding: 20px;
-  }
-
-  .stat-top {
-    margin-bottom: 15px;
   }
 
   .card-grid,
@@ -1172,20 +1261,16 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .content-card {
-    min-height: auto;
+  .contact-panel {
+    grid-template-columns: 1fr;
   }
 
-  .timeline {
-    padding-left: 25px;
+  .contact-main {
+    padding: 30px 25px;
   }
 
-  .timeline-item {
-    padding: 21px;
-  }
-
-  .timeline-item::before {
-    left: -33px;
+  .contact-methods {
+    padding: 20px;
   }
 
   .tabs {
@@ -1201,58 +1286,51 @@ a:focus-visible {
     padding: 18px;
   }
 
-  .contact-panel {
-    grid-template-columns: 1fr;
+  .timeline {
+    padding-left: 23px;
   }
 
-  .contact-main {
-    padding: 32px 25px;
-  }
-
-  .contact-main h2 {
-    font-size: 29px;
-  }
-
-  .contact-methods {
+  .timeline-item {
     padding: 20px;
   }
 
+  .timeline-item::before {
+    left: -31px;
+  }
+
   .footer {
-    margin-top: 45px;
-    padding: 22px 0;
+    margin-top: 40px;
   }
 }
 
-/* ===================== 24. PETITS ÉCRANS ===================== */
+/* =====================================
+   23. PETITS ÉCRANS
+===================================== */
 
 @media (max-width: 400px) {
 
   .main-content {
-    padding: 0 15px;
+    padding: 0 14px;
+  }
+
+  .brand-name {
+    font-size: 11px;
   }
 
   .page-heading h1 {
-    font-size: 34px;
+    font-size: 33px;
   }
 
   .welcome-card {
-    padding: 27px 21px;
+    padding: 27px 20px;
   }
 
   .welcome-content h1 {
-    font-size: 33px;
+    font-size: 32px;
   }
 
   .btn {
     width: 100%;
-  }
-
-  .timeline {
-    padding-left: 20px;
-  }
-
-  .timeline-item::before {
-    left: -28px;
   }
 
   .tabs {
@@ -1265,7 +1343,9 @@ a:focus-visible {
   }
 }
 
-/* ===================== 25. ACCESSIBILITÉ ===================== */
+/* =====================================
+   24. ACCESSIBILITÉ
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1273,9 +1353,8 @@ a:focus-visible {
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 
   .reveal {
