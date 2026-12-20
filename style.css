@@ -1,4 +1,3 @@
-
 /* =====================================================
    PORTFOLIO BTS SIO SISR
    DESIGN : DASHBOARD BLEU NUIT / BLANC / BLEU ÉLECTRIQUE
@@ -631,7 +630,6 @@ section[id] {
     transform: translateX(4px);
 }
 
-
 /* =====================================================
    10. PROFIL ET PRÉSENTATION
 ===================================================== */
@@ -1097,7 +1095,6 @@ section[id] {
     border-top: 1px solid var(--border);
     font-size: 10px;
 }
-
 
 /* =====================================================
    14. OBJECTIFS
@@ -1574,5 +1571,479 @@ section[id] {
     .reveal {
         opacity: 1;
         transform: none;
+    }
+}
+
+/* =========================================================
+   22. HARMONISATION DES PAGES HTML
+   Styles correspondant aux classes réellement utilisées
+   dans parcours.html, competences.html, travaux.html,
+   objectifs.html et contact.html.
+========================================================= */
+
+
+/* =====================================================
+   TITRES DE PAGES
+===================================================== */
+
+.page-heading {
+    margin: 8px 0 30px;
+}
+
+.page-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--blue-light);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.page-heading h1 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.12;
+}
+
+.page-heading p {
+    max-width: 760px;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+
+/* =====================================================
+   COMPÉTENCES : ONGLETS
+===================================================== */
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.tab-button {
+    flex: 1 1 150px;
+    padding: 12px 16px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-button:hover {
+    color: var(--text);
+    background: var(--surface-light);
+}
+
+.tab-button.active,
+.tab-button[aria-selected="true"] {
+    color: #fff;
+    background: var(--blue);
+    box-shadow: 0 6px 18px rgba(37, 133, 255, .22);
+}
+
+.tab-panel[hidden] {
+    display: none !important;
+}
+
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+.skill-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(67, 183, 255, .45);
+    background: var(--surface-light);
+}
+
+.skill-check {
+    display: grid;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    place-items: center;
+    color: #fff;
+    background: rgba(37, 133, 255, .18);
+    border: 1px solid rgba(67, 183, 255, .35);
+    border-radius: 8px;
+    font-size: .85rem;
+    font-weight: 900;
+}
+
+
+/* =====================================================
+   TRAVAUX PRATIQUES
+===================================================== */
+
+.tp-list {
+    display: grid;
+    gap: 16px;
+}
+
+.tp-card {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.tp-card:hover,
+.tp-card[open] {
+    border-color: rgba(67, 183, 255, .4);
+    box-shadow: var(--shadow);
+}
+
+.tp-card summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    color: var(--text);
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+}
+
+.tp-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.tp-card summary::after {
+    content: "+";
+    display: grid;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    color: var(--blue-light);
+    background: rgba(37, 133, 255, .13);
+    border-radius: 9px;
+    font-size: 1.25rem;
+}
+
+.tp-card[open] summary::after {
+    content: "−";
+}
+
+.tp-content {
+    padding: 0 22px 22px;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+.tp-content h4 {
+    margin: 18px 0 8px;
+    color: var(--text);
+}
+
+
+/* =====================================================
+   PARCOURS SCOLAIRE ET CERTIFICATIONS
+===================================================== */
+
+.timeline {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    margin: 25px 0 38px;
+    padding-left: 26px;
+}
+
+.timeline::before {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    width: 2px;
+    background: linear-gradient(
+        var(--blue),
+        rgba(67, 183, 255, .12)
+    );
+    content: "";
+}
+
+.timeline-item {
+    position: relative;
+    padding: 21px 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.timeline-item::before {
+    position: absolute;
+    top: 27px;
+    left: -25px;
+    width: 12px;
+    height: 12px;
+    background: var(--blue-light);
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    content: "";
+    box-shadow: 0 0 0 3px rgba(37, 133, 255, .2);
+}
+
+.institution {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.institution h3,
+.timeline-item h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    color: var(--blue-light);
+    background: rgba(37, 133, 255, .12);
+    border: 1px solid rgba(67, 183, 255, .2);
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.certification-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.certification-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.certification-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(67, 183, 255, .45);
+    box-shadow: var(--shadow);
+}
+
+.certification-card h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+}
+
+.certification-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   OBJECTIFS ET PROJET PERSONNEL / PROFESSIONNEL
+===================================================== */
+
+.objective-number {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--blue-light);
+    font-size: 1.7rem;
+    font-weight: 900;
+}
+
+.objective-period {
+    display: inline-flex;
+    margin-bottom: 12px;
+    padding: 6px 10px;
+    color: var(--blue-light);
+    background: rgba(37, 133, 255, .12);
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+    gap: 28px;
+    padding: clamp(22px, 4vw, 38px);
+    background: linear-gradient(
+        135deg,
+        var(--surface),
+        var(--surface-light)
+    );
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.contact-main h2 {
+    margin: 8px 0 12px;
+    color: var(--text);
+}
+
+.contact-main p {
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+.contact-methods {
+    display: grid;
+    align-content: center;
+    gap: 13px;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 15px;
+    color: var(--text);
+    background: rgba(7, 17, 31, .35);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: var(--transition);
+}
+
+.contact-method:hover {
+    transform: translateY(-2px);
+    border-color: rgba(67, 183, 255, .45);
+    background: rgba(37, 133, 255, .1);
+}
+
+.contact-method-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    color: var(--blue-light);
+    background: rgba(37, 133, 255, .15);
+    border-radius: 12px;
+}
+
+
+/* =====================================================
+   ACCESSIBILITÉ : NAVIGATION AU CLAVIER
+===================================================== */
+
+.tab-button:focus-visible,
+.tp-card summary:focus-visible,
+.contact-method:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--blue-light);
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   ADAPTATION TABLETTE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .certification-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================
+   ADAPTATION MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .page-heading {
+        margin-bottom: 22px;
+    }
+
+    .tabs {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .tab-button {
+        flex-basis: calc(50% - 6px);
+        padding: 10px 8px;
+        font-size: .86rem;
+    }
+
+    .skill-list,
+    .certification-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 22px;
+    }
+
+    .timeline-item {
+        padding: 17px;
+    }
+
+    .tp-card summary {
+        padding: 17px;
+    }
+
+    .tp-content {
+        padding: 0 17px 18px;
+    }
+
+    .contact-panel {
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .contact-method {
+        padding: 12px;
     }
 }
