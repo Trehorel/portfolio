@@ -110,7 +110,7 @@ section[id] {
     max-width: 1600px;
     min-width: 0;
     margin: 0 auto;
-    padding: 0 40px;
+    padding: 40px 40px 0;
 }
 
 
@@ -630,6 +630,7 @@ section[id] {
     transform: translateX(4px);
 }
 
+
 /* =====================================================
    10. PROFIL ET PRÉSENTATION
 ===================================================== */
@@ -1095,6 +1096,7 @@ section[id] {
     border-top: 1px solid var(--border);
     font-size: 10px;
 }
+
 
 /* =====================================================
    14. OBJECTIFS
@@ -1573,6 +1575,7 @@ section[id] {
         transform: none;
     }
 }
+
 
 /* =========================================================
    22. HARMONISATION DES PAGES HTML
