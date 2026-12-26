@@ -1,127 +1,264 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Année automatique dans le pied de page
-  document.querySelectorAll(".current-year").forEach(element => {
-    element.textContent = new Date().getFullYear();
-  });
 
-  // Détection de la page actuelle
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    // ========================================
+    // 1. INITIALISATION DES ICÔNES LUCIDE
+    // ========================================
 
-  document.querySelectorAll(".sidebar-nav a").forEach(link => {
-    const linkPage = link.getAttribute("href");
-
-    if (linkPage === currentPage) {
-      link.classList.add("active");
-      link.setAttribute("aria-current", "page");
+    if (window.lucide) {
+        window.lucide.createIcons();
     }
-  });
 
-  // Menu mobile
-  const menuButton = document.querySelector(".mobile-menu-button");
-  const sidebar = document.querySelector(".sidebar");
 
-  if (menuButton && sidebar) {
-    menuButton.addEventListener("click", () => {
-      const isOpen = sidebar.classList.toggle("open");
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      menuButton.setAttribute(
-        "aria-label",
-        isOpen ? "Fermer le menu" : "Ouvrir le menu"
-      );
-      menuButton.textContent = isOpen ? "×" : "☰";
-    });
+    // ========================================
+    // 2. MENU DE NAVIGATION SUR MOBILE
+    // ========================================
 
-    document.addEventListener("click", event => {
-      if (
-        sidebar.classList.contains("open") &&
-        !sidebar.contains(event.target) &&
-        !menuButton.contains(event.target)
-      ) {
-        sidebar.classList.remove("open");
+    const menuButton = document.getElementById("mobileMenuButton");
+    const sidebar = document.querySelector(".sidebar");
+
+    if (menuButton && sidebar) {
+
         menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Ouvrir le menu");
-        menuButton.textContent = "☰";
-      }
-    });
-  }
 
-  // Animations d'apparition
-  const revealElements = document.querySelectorAll(".reveal");
+        menuButton.addEventListener("click", () => {
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12
-    });
+            const menuOuvert = sidebar.classList.toggle("open");
 
-    revealElements.forEach(element => observer.observe(element));
-  } else {
-    revealElements.forEach(element => {
-      element.classList.add("is-visible");
-    });
-  }
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(menuOuvert)
+            );
 
-  // Onglets de la page compétences
-  const tabs = document.querySelectorAll(".tab-button");
-  const panels = document.querySelectorAll(".tab-panel");
+            menuButton.setAttribute(
+                "aria-label",
+                menuOuvert ? "Fermer le menu" : "Ouvrir le menu"
+            );
 
-  function activateTab(tab) {
-    const targetId = tab.dataset.target;
-
-    tabs.forEach(item => {
-      const active = item === tab;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-selected", String(active));
-      item.setAttribute("tabindex", active ? "0" : "-1");
-    });
-
-    panels.forEach(panel => {
-      panel.hidden = panel.id !== targetId;
-    });
-  }
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => activateTab(tab));
-
-    tab.addEventListener("keydown", event => {
-      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-        event.preventDefault();
-
-        const direction = event.key === "ArrowRight" ? 1 : -1;
-        const nextIndex = (index + direction + tabs.length) % tabs.length;
-
-        tabs[nextIndex].focus();
-        activateTab(tabs[nextIndex]);
-      }
-    });
-  });
-
-  if (tabs.length > 0) {
-    const initiallyActive = document.querySelector(".tab-button.active");
-    activateTab(initiallyActive || tabs[0]);
-  }
-
-  // Un seul TP ouvert à la fois
-  const tpCards = document.querySelectorAll(".tp-card");
-
-  tpCards.forEach(card => {
-    card.addEventListener("toggle", () => {
-      if (card.open) {
-        tpCards.forEach(otherCard => {
-          if (otherCard !== card) {
-            otherCard.open = false;
-          }
         });
-      }
+
+
+        // Fermer le menu lorsqu'on clique en dehors
+
+        document.addEventListener("click", (event) => {
+
+            if (
+                sidebar.classList.contains("open") &&
+                !sidebar.contains(event.target) &&
+                !menuButton.contains(event.target)
+            ) {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Ouvrir le menu");
+
+            }
+
+        });
+
+
+        // Fermer le menu après avoir sélectionné une page
+
+        const liensMenu = sidebar.querySelectorAll("a");
+
+        liensMenu.forEach((lien) => {
+
+            lien.addEventListener("click", () => {
+
+                sidebar.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Ouvrir le menu");
+
+            });
+
+        });
+
+    }
+
+
+    // ========================================
+    // 3. GESTION DES ONGLETS DE COMPÉTENCES
+    // ========================================
+
+    const tabButtons = document.querySelectorAll(".tab-button");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+
+    // Fonction pour activer un onglet
+
+    function activateTab(button) {
+
+        if (!button) return;
+
+        // Récupérer l'identifiant du panneau
+        const target = button.dataset.target;
+
+        // Désactiver tous les boutons
+        tabButtons.forEach((tab) => {
+
+            const active = tab === button;
+
+            tab.classList.toggle("active", active);
+
+            tab.setAttribute(
+                "aria-selected",
+                String(active)
+            );
+
+            tab.setAttribute(
+                "tabindex",
+                active ? "0" : "-1"
+            );
+
+        });
+
+
+        // Masquer tous les panneaux
+        tabPanels.forEach((panel) => {
+
+            panel.hidden = panel.id !== target;
+
+        });
+
+    }
+
+
+    // Ajouter les événements aux boutons
+
+    tabButtons.forEach((button) => {
+
+        // Activation au clic
+        button.addEventListener("click", () => {
+
+            activateTab(button);
+
+        });
+
+
+        // Navigation au clavier avec les flèches
+        button.addEventListener("keydown", (event) => {
+
+            if (
+                event.key === "ArrowRight" ||
+                event.key === "ArrowLeft"
+            ) {
+
+                event.preventDefault();
+
+                const currentIndex = Array.from(tabButtons).indexOf(button);
+
+                const direction = event.key === "ArrowRight" ? 1 : -1;
+
+                const nextIndex =
+                    (currentIndex + direction + tabButtons.length)
+                    % tabButtons.length;
+
+                const nextButton = tabButtons[nextIndex];
+
+                nextButton.focus();
+
+                activateTab(nextButton);
+
+            }
+
+        });
+
     });
-  });
+
+
+    // Activer le premier onglet par défaut
+
+    if (tabButtons.length > 0) {
+
+        const initialTab = document.querySelector(
+            ".tab-button.active"
+        );
+
+        activateTab(initialTab || tabButtons[0]);
+
+    }
+
+
+    // ========================================
+    // 4. BOUTON RETOUR EN HAUT DE PAGE
+    // ========================================
+
+    const backToTop = document.querySelector(".back-to-top");
+
+    if (backToTop) {
+
+        // Afficher ou masquer le bouton selon le défilement
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 300) {
+
+                backToTop.classList.add("visible");
+
+            } else {
+
+                backToTop.classList.remove("visible");
+
+            }
+
+        });
+
+
+        // Remonter en haut de la page
+
+        backToTop.addEventListener("click", (event) => {
+
+            event.preventDefault();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    }
+
+
+    // ========================================
+    // 5. ANIMATION DES CARTES AU SURVOL
+    // ========================================
+
+    const cards = document.querySelectorAll(
+        ".content-card, .stat-card, .objectif-card, .tp-card"
+    );
+
+    cards.forEach((card) => {
+
+        card.addEventListener("mouseenter", () => {
+
+            card.classList.add("hovered");
+
+        });
+
+        card.addEventListener("mouseleave", () => {
+
+            card.classList.remove("hovered");
+
+        });
+
+    });
+
+
+    // ========================================
+    // 6. ANNÉE AUTOMATIQUE DANS LE FOOTER
+    // ========================================
+
+    const yearElements = document.querySelectorAll(".current-year");
+
+    yearElements.forEach((element) => {
+
+        element.textContent = new Date().getFullYear();
+
+    });
+
 
 });
