@@ -1,20 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Compétences | Portfolio BTS SIO SISR</title>
 
     <link rel="stylesheet" href="css/style.css">
+
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
+    <!-- BARRE LATÉRALE -->
     <aside class="sidebar">
+
         <div class="brand">
             <div class="brand-logo">HT</div>
+
             <div>
                 <span class="brand-name">MON PORTFOLIO</span>
                 <span class="brand-subtitle">BTS SIO - Option SISR</span>
@@ -24,167 +31,540 @@
         <p class="nav-caption">Navigation</p>
 
         <nav class="sidebar-nav">
-            <a href="index.html"><i data-lucide="house" class="nav-icon"></i> Accueil</a>
-            <a href="parcours.html"><i data-lucide="graduation-cap" class="nav-icon"></i> Mon parcours</a>
-            <a href="competences.html" class="active"><i data-lucide="monitor" class="nav-icon"></i> Compétences</a>
-            <a href="travaux.html"><i data-lucide="folder-code" class="nav-icon"></i> Travaux pratiques</a>
-            <a href="objectifs.html"><i data-lucide="target" class="nav-icon"></i> Objectifs</a>
-            <a href="contact.html"><i data-lucide="mail" class="nav-icon"></i> Contact</a>
+
+            <a href="index.html">
+                <i data-lucide="house" class="nav-icon"></i>
+                Accueil
+            </a>
+
+            <a href="parcours.html">
+                <i data-lucide="graduation-cap" class="nav-icon"></i>
+                Mon parcours
+            </a>
+
+            <a href="competences.html" class="active">
+                <i data-lucide="monitor" class="nav-icon"></i>
+                Compétences
+            </a>
+
+            <a href="travaux.html">
+                <i data-lucide="folder-code" class="nav-icon"></i>
+                Travaux pratiques
+            </a>
+
+            <a href="objectifs.html">
+                <i data-lucide="target" class="nav-icon"></i>
+                Objectifs
+            </a>
+
+            <a href="contact.html">
+                <i data-lucide="mail" class="nav-icon"></i>
+                Contact
+            </a>
+
         </nav>
 
         <div class="sidebar-bottom">
             <p>Portfolio étudiant</p>
             <p>BTS SIO - SISR</p>
         </div>
+
     </aside>
 
+
+    <!-- CONTENU PRINCIPAL -->
     <main class="main-content">
 
-        <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Ouvrir le menu">
+        <!-- BOUTON MENU MOBILE -->
+        <button class="mobile-menu-button"
+                id="mobileMenuButton"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">
+
             <i data-lucide="menu"></i>
+
         </button>
 
+
+        <!-- BARRE SUPÉRIEURE -->
         <header class="topbar">
-            <div class="breadcrumb">Portfolio / <strong>Compétences</strong></div>
+
+            <div class="breadcrumb">
+                Portfolio / <strong>Compétences</strong>
+            </div>
+
         </header>
 
+
+        <!-- PRÉSENTATION DE LA PAGE -->
         <section class="page-heading">
-            <span class="page-eyebrow">SAVOIR-FAIRE INFORMATIQUE</span>
+
+            <span class="page-eyebrow">
+                SAVOIRS ET APTITUDES
+            </span>
+
             <h1>Mes compétences</h1>
+
             <p>
-                Voici les principaux domaines techniques que j'étudie
-                et les compétences que je développe pendant mon BTS SIO SISR.
+                Découvrez les connaissances, les compétences pratiques
+                et les domaines techniques que je développe au cours
+                de ma formation en BTS SIO option SISR.
             </p>
+
         </section>
 
+
+        <!-- SECTION COMPÉTENCES -->
         <section class="content-section">
 
-            <div class="tabs" role="tablist">
-                <button class="tab-button active" data-tab="reseaux" role="tab" aria-selected="true">
+            <!-- NAVIGATION DES ONGLETS -->
+            <div class="tabs" role="tablist"
+                 aria-label="Catégories de compétences">
+
+                <button class="tab-button active"
+                        type="button"
+                        data-target="reseaux"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="reseaux">
+
                     Réseaux
+
                 </button>
 
-                <button class="tab-button" data-tab="systemes" role="tab" aria-selected="false">
+                <button class="tab-button"
+                        type="button"
+                        data-target="systemes"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="systemes">
+
                     Systèmes
+
                 </button>
 
-                <button class="tab-button" data-tab="securite" role="tab" aria-selected="false">
+                <button class="tab-button"
+                        type="button"
+                        data-target="securite"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="securite">
+
                     Cybersécurité
+
                 </button>
 
-                <button class="tab-button" data-tab="developpement" role="tab" aria-selected="false">
+                <button class="tab-button"
+                        type="button"
+                        data-target="developpement"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="developpement">
+
                     Développement
+
                 </button>
+
             </div>
 
-            <div class="tab-panel" id="reseaux">
-                <div class="skill-list">
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Comprendre le fonctionnement d'un réseau informatique.</span>
+
+            <!-- ==================================
+                 ONGLET 1 : RÉSEAUX
+            ================================== -->
+
+            <div class="tab-panel"
+                 id="reseaux"
+                 role="tabpanel">
+
+                <h2 class="competence-title">
+                    Compétences en réseaux informatiques
+                </h2>
+
+                <p class="competence-intro">
+                    Les connaissances et les compétences développées
+                    dans le domaine des réseaux informatiques.
+                </p>
+
+                <div class="competence-list">
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">01</span>
+
+                        <div>
+                            <h3>Architecture des réseaux</h3>
+
+                            <p>
+                                Comprendre le fonctionnement d'un réseau
+                                informatique et identifier ses différents
+                                équipements.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Calculer des adresses IP et des masques de sous-réseau.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">02</span>
+
+                        <div>
+                            <h3>Adressage IP</h3>
+
+                            <p>
+                                Calculer des adresses IP, des masques
+                                de sous-réseau et identifier les plages
+                                d'adresses utilisables.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Comprendre et configurer des VLAN.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">03</span>
+
+                        <div>
+                            <h3>Configuration des VLAN</h3>
+
+                            <p>
+                                Comprendre le rôle des VLAN et leur
+                                utilisation pour segmenter un réseau.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Identifier les équipements réseau.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">04</span>
+
+                        <div>
+                            <h3>Équipements réseau</h3>
+
+                            <p>
+                                Identifier le rôle des équipements
+                                comme les commutateurs, les routeurs
+                                et les points d'accès.
+                            </p>
+                        </div>
+
                     </article>
+
+
                 </div>
+
             </div>
 
-            <div class="tab-panel" id="systemes" hidden>
-                <div class="skill-list">
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Utiliser Windows 11 et son environnement.</span>
+
+            <!-- ==================================
+                 ONGLET 2 : SYSTÈMES
+            ================================== -->
+
+            <div class="tab-panel"
+                 id="systemes"
+                 role="tabpanel"
+                 hidden>
+
+                <h2 class="competence-title">
+                    Compétences en administration des systèmes
+                </h2>
+
+                <p class="competence-intro">
+                    Les connaissances acquises dans l'utilisation
+                    et l'administration des systèmes informatiques.
+                </p>
+
+                <div class="competence-list">
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">01</span>
+
+                        <div>
+                            <h3>Système Windows</h3>
+
+                            <p>
+                                Utiliser Windows 11 et découvrir
+                                les principales fonctionnalités
+                                de son environnement.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Découvrir l'administration des systèmes Windows et Linux.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">02</span>
+
+                        <div>
+                            <h3>Système Linux</h3>
+
+                            <p>
+                                Découvrir l'environnement Linux
+                                et les principales commandes
+                                d'administration.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Utiliser les commandes dans un terminal.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">03</span>
+
+                        <div>
+                            <h3>Utilisation du terminal</h3>
+
+                            <p>
+                                Utiliser des commandes pour consulter
+                                des informations et réaliser
+                                différentes opérations.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Comprendre les principes de virtualisation.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">04</span>
+
+                        <div>
+                            <h3>Virtualisation</h3>
+
+                            <p>
+                                Comprendre les principes de la
+                                virtualisation et le fonctionnement
+                                des machines virtuelles.
+                            </p>
+                        </div>
+
                     </article>
+
+
                 </div>
+
             </div>
 
-            <div class="tab-panel" id="securite" hidden>
-                <div class="skill-list">
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Identifier les risques informatiques.</span>
+
+            <!-- ==================================
+                 ONGLET 3 : CYBERSÉCURITÉ
+            ================================== -->
+
+            <div class="tab-panel"
+                 id="securite"
+                 role="tabpanel"
+                 hidden>
+
+                <h2 class="competence-title">
+                    Compétences en cybersécurité
+                </h2>
+
+                <p class="competence-intro">
+                    Les connaissances développées pour comprendre
+                    les risques informatiques et protéger
+                    les systèmes d'information.
+                </p>
+
+                <div class="competence-list">
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">01</span>
+
+                        <div>
+                            <h3>Identification des risques</h3>
+
+                            <p>
+                                Identifier les principales menaces
+                                informatiques et comprendre
+                                leurs conséquences.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Comprendre les principes de confidentialité et d'intégrité.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">02</span>
+
+                        <div>
+                            <h3>Protection des données</h3>
+
+                            <p>
+                                Comprendre les principes de
+                                confidentialité, d'intégrité
+                                et de disponibilité des données.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Connaître les règles de sauvegarde 3-2-1-1-0.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">03</span>
+
+                        <div>
+                            <h3>Sauvegarde informatique</h3>
+
+                            <p>
+                                Connaître et comprendre la règle
+                                de sauvegarde 3-2-1-1-0 pour
+                                protéger les données.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Appliquer les bonnes pratiques de sécurité informatique.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">04</span>
+
+                        <div>
+                            <h3>Bonnes pratiques de sécurité</h3>
+
+                            <p>
+                                Appliquer les bonnes pratiques
+                                pour limiter les risques et
+                                renforcer la sécurité informatique.
+                            </p>
+                        </div>
+
                     </article>
+
+
                 </div>
+
             </div>
 
-            <div class="tab-panel" id="developpement" hidden>
-                <div class="skill-list">
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Créer des pages web avec HTML.</span>
+
+            <!-- ==================================
+                 ONGLET 4 : DÉVELOPPEMENT
+            ================================== -->
+
+            <div class="tab-panel"
+                 id="developpement"
+                 role="tabpanel"
+                 hidden>
+
+                <h2 class="competence-title">
+                    Compétences en développement informatique
+                </h2>
+
+                <p class="competence-intro">
+                    Les bases de la programmation et du développement
+                    web étudiées pendant ma formation.
+                </p>
+
+                <div class="competence-list">
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">01</span>
+
+                        <div>
+                            <h3>HTML</h3>
+
+                            <p>
+                                Structurer des pages web avec
+                                le langage HTML et organiser
+                                les différents contenus.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Mettre en forme des pages avec CSS.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">02</span>
+
+                        <div>
+                            <h3>CSS</h3>
+
+                            <p>
+                                Mettre en forme des pages web,
+                                gérer les couleurs, les dispositions
+                                et le responsive design.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Découvrir la programmation JavaScript et C#.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">03</span>
+
+                        <div>
+                            <h3>JavaScript et C#</h3>
+
+                            <p>
+                                Découvrir les bases de la programmation,
+                                les variables, les conditions
+                                et les fonctions.
+                            </p>
+                        </div>
+
                     </article>
 
-                    <article class="skill-item">
-                        <span class="skill-check">✓</span>
-                        <span>Écrire des requêtes SQL.</span>
+
+                    <article class="competence-item">
+
+                        <span class="competence-number">04</span>
+
+                        <div>
+                            <h3>SQL et bases de données</h3>
+
+                            <p>
+                                Écrire des requêtes SQL pour consulter,
+                                filtrer et trier des informations
+                                dans une base de données.
+                            </p>
+                        </div>
+
                     </article>
+
+
                 </div>
+
             </div>
 
+
+            <!-- AVERTISSEMENT -->
             <p class="disclaimer">
-                Ces compétences sont en cours d'acquisition et d'approfondissement
-                dans le cadre de ma formation.
+                Ces compétences sont en cours d'acquisition
+                et d'approfondissement dans le cadre de ma formation.
             </p>
 
         </section>
 
+
+        <!-- PIED DE PAGE -->
         <footer class="footer">
+
             <div class="footer-content">
-                <p>© 2026 - Hippolyte TREHOREL - Portfolio BTS SIO SISR</p>
-                <a href="index.html" class="back-to-top">Retour à l'accueil ↑</a>
+
+                <p>
+                    © <span class="current-year">2026</span>
+                    - Hippolyte TREHOREL
+                    - Portfolio BTS SIO SISR
+                </p>
+
+                <a href="index.html" class="back-to-top">
+                    Retour à l'accueil ↑
+                </a>
+
             </div>
+
         </footer>
 
     </main>
